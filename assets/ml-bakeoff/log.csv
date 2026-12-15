@@ -1,0 +1,41 @@
+Parameter Impact Analysis — Based on Decision Tree Tuning Log,,,,,
+Parameter,Description,Experiment Results (Test R²),Observed Impact,Recommendation,Sensitivity
+"max_depth
+(Tree Depth)",Maximum number of split levels in the tree.,"(min_split=2, min_leaf=1)
+Unset (DT_01): 0.8420
+Depth=3: 0.8166
+Depth=5: 0.8701
+Depth=8: 0.8908
+Depth=10: 0.8874
+Depth=15: 0.8640","Test R² peaked at depth 8, then fell as depth grew.
+Train–test gap widened from 0.0032 (depth 3) to 0.1109 (depth 15).
+Depth 3 underfits (Train R² only 0.8198).","Use depth 8–10.
+Avoid depth 15 or unset with min_split=2 and min_leaf=1.",Very High
+"min_split
+(Min Samples to Split)",Minimum samples a node needs before it can be split.,"(changed together with min_leaf)
+Depth 10:
+split=2: 0.8874
+split=10: 0.8951
+split=20: 0.8984
+split=50: 0.8998
+Depth 15:
+split=2: 0.8640
+split=20: 0.8935","Raising min_split (with min_leaf) improved Test R² at both depths.
+Gap at depth 10 fell from 0.0577 to 0.0220; at depth 15 from 0.1109 to 0.0519.
+Biggest gain was on the deepest tree.","Use 20–50 for depth ≥10.
+Values above 50 not tested.",Medium-High
+"min_leaf
+(Min Samples per Leaf)",Minimum samples required in each leaf node.,"(changed together with min_split)
+Depth 10:
+leaf=1: 0.8874
+leaf=4: 0.8951
+leaf=8: 0.8984
+leaf=16: 0.8998
+Depth 8:
+leaf=1: 0.8908
+leaf=16: 0.8952","Larger leaves smoothed predictions and shrank the train–test gap.
+At depth 8, leaf=16 cut the gap from 0.0363 to 0.0204.
+At depth 10, Test RMSE improved from 37.04 to 34.95.","Use 8–16, paired with depth 8–10.
+Values above 16 not tested.",Medium-High
+,,,,,
+"Note: min_split and min_leaf were raised together in DT_07 to DT_12, so their effects cannot be separated. Sensitivity ratings are a judgment based on how much Test R² and the train–test gap moved across trials.",,,,,

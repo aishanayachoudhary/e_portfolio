@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aishanaya Choudhary | Computer Science &amp; Generative AI Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#08080D',
+                        charcoal: '#11111B',
+                        charcoalHover: '#171726',
+                        richPurple: '#8B5CF6',
+                        richPurpleHover: '#7C3AED',
+                        softLavender: '#B794F6',
+                        ivoryText: '#F5F3FF',
+                        mutedGrey: '#AAA6B8'
+                    },
+                    fontFamily: {
+                        heading: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-main: #08080D;
+            --bg-card: #11111B;
+            --accent-primary: #8B5CF6;
+            --accent-secondary: #B794F6;
+            --text-primary: #F5F3FF;
+            --text-muted: #AAA6B8;
+        }
+
+        html {
+            background-color: #08080D;
+            color: #F5F3FF;
+            /* Custom sleek black & purple cursor with soft purple glow */
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='g' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='1.5' flood-color='%238B5CF6' flood-opacity='0.85'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23g)' d='M4 3L18.5 11.2L11.6 13.1L9.2 20L4 3Z' fill='%2308080D' stroke='%23B794F6' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #F5F3FF;
+            background-color: #08080D;
+            background-image:
+                radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.11), transparent 42%),
+                radial-gradient(circle at 85% 18%, rgba(183, 148, 246, 0.07), transparent 36%);
+            background-attachment: fixed;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        *, *::before, *::after,
+        *:hover, *:active, *:focus,
+        a, a:hover, a:active, a:focus,
+        button, button:hover, button:active, button:focus,
+        [role="button"], [role="button"]:hover, [role="button"]:active, [role="button"]:focus,
+        .cursor-pointer, .cursor-pointer:hover, .cursor-pointer:active, .cursor-pointer:focus {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='g' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='1.5' flood-color='%238B5CF6' flood-opacity='0.85'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23g)' d='M4 3L18.5 11.2L11.6 13.1L9.2 20L4 3Z' fill='%2308080D' stroke='%23B794F6' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important;
+        }
+
+        .heading-gradient {
+            background: linear-gradient(125deg, #F5F3FF 15%, #B794F6 62%, #8B5CF6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .surface-card {
+            background-color: #11111B;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.75), 0 0 24px -14px rgba(139, 92, 246, 0.25);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .surface-card-interactive:hover {
+            border-color: rgba(183, 148, 246, 0.5);
+            box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.85), 0 0 28px -8px rgba(139, 92, 246, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .glow-btn {
+            box-shadow: 0 0 20px -4px rgba(139, 92, 246, 0.45);
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 26px -2px rgba(183, 148, 246, 0.65);
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-dropdown:hover .nav-dropdown-menu,
+        .nav-dropdown:focus-within .nav-dropdown-menu {
+            display: block;
+        }
+        .nav-link-active {
+            color: #B794F6 !important;
+            font-weight: 600;
+            border-bottom: 2px solid #8B5CF6;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased selection:bg-richPurple/30 selection:text-ivoryText">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-richPurple/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand / Name -->
+                <button onclick="navigateTo('home')" class="flex items-center space-x-3 text-left focus:outline-none group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-richPurple to-softLavender text-obsidian flex items-center justify-center font-heading font-bold text-sm tracking-wider shadow-md group-hover:scale-105 transition">
+                        AC
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-ivoryText text-base sm:text-lg tracking-tight block leading-none">Aishanaya Choudhary</span>
+                        <span class="text-[11px] text-mutedGrey font-medium hidden sm:block mt-0.5">B.Tech CSE • Generative AI</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-mutedGrey">
+                    <button onclick="navigateTo('home')" id="nav-home" class="py-5 hover:text-softLavender transition nav-link-active">Home</button>
+                    <button onclick="navigateTo('about')" id="nav-about" class="py-5 hover:text-softLavender transition">About Me</button>
+
+                    <!-- Background Dropdown -->
+                    <div class="relative nav-dropdown py-5">
+                        <button id="nav-background-group" class="flex items-center space-x-1 hover:text-softLavender transition focus:outline-none">
+                            <span>Background</span>
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <div class="nav-dropdown-menu hidden absolute left-0 mt-3 w-48 bg-charcoal rounded-xl shadow-2xl border border-richPurple/30 py-2 z-50">
+                            <button onclick="navigateTo('education')" class="w-full text-left px-4 py-2.5 text-sm text-ivoryText hover:bg-richPurple/15 hover:text-softLavender transition">Education</button>
+                            <button onclick="navigateTo('skills')" class="w-full text-left px-4 py-2.5 text-sm text-ivoryText hover:bg-richPurple/15 hover:text-softLavender transition">Technical Skills</button>
+                        </div>
+                    </div>
+
+                    <!-- Work Dropdown -->
+                    <div class="relative nav-dropdown py-5">
+                        <button id="nav-work-group" class="flex items-center space-x-1 hover:text-softLavender transition focus:outline-none">
+                            <span>Portfolio Work</span>
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <div class="nav-dropdown-menu hidden absolute left-0 mt-3 w-64 bg-charcoal rounded-xl shadow-2xl border border-richPurple/30 py-2 z-50">
+                            <button onclick="navigateTo('projects')" class="w-full text-left px-4 py-2.5 text-sm text-ivoryText hover:bg-richPurple/15 hover:text-softLavender transition">All Projects</button>
+                            <button onclick="navigateTo('project-aqi-ml')" class="w-full text-left px-4 py-2.5 text-sm text-mutedGrey hover:bg-richPurple/15 hover:text-softLavender transition">AQI Prediction (Decision Tree)</button>
+                        </div>
+                    </div>
+
+                    <button onclick="navigateTo('profiles')" id="nav-profiles" class="py-5 hover:text-softLavender transition">Profiles</button>
+                    <button onclick="navigateTo('resume')" id="nav-resume" class="py-5 hover:text-softLavender transition">Resume</button>
+                    <button onclick="navigateTo('contact')" id="nav-contact" class="ml-2 px-4 py-2 rounded-lg bg-richPurple text-white hover:bg-richPurpleHover transition glow-btn">Contact</button>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="lg:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="p-2.5 rounded-lg text-ivoryText hover:bg-charcoal hover:text-softLavender focus:outline-none" aria-label="Toggle Menu">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-b border-richPurple/25 px-4 pt-2 pb-6 space-y-1 shadow-2xl">
+            <button onclick="navigateTo('home')" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ivoryText hover:bg-richPurple/15 hover:text-softLavender">Home</button>
+            <button onclick="navigateTo('about')" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ivoryText hover:bg-richPurple/15 hover:text-softLavender">About Me</button>
+            <button onclick="navigateTo('education')" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ivoryText hover:bg-richPurple/15 hover:text-softLavender">Education</button>
+            <button onclick="navigateTo('skills')" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ivoryText hover:bg-richPurple/15 hover:text-softLavender">Technical Skills</button>
+            <button onclick="navigateTo('projects')" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ivoryText hover:bg-richPurple/15 hover:text-softLavender">Projects Overview</button>
+            <button onclick="navigateTo('project-aqi-ml')" class="block w-full text-left px-5 py-2 rounded-lg text-xs font-medium text-mutedGrey hover:bg-richPurple/15 hover:text-softLavender">↳ AQI Prediction (Decision Tree)</button>
+            <button onclick="navigateTo('profiles')" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ivoryText hover:bg-richPurple/15 hover:text-softLavender">Professional Profiles</button>
+            <button onclick="navigateTo('resume')" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ivoryText hover:bg-richPurple/15 hover:text-softLavender">Resume</button>
+            <button onclick="navigateTo('contact')" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold bg-richPurple text-white mt-2">Contact Me</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1: HOME                                              -->
+        <!-- ========================================================= -->
+        <section id="page-home" class="page-section active">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left Column: Intro & CTAs -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-charcoal border border-richPurple/30 text-softLavender text-xs font-semibold tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-richPurple shadow-[0_0_8px_#8B5CF6]"></span>
+                            <span>Manav Rachna University • Class of 2029</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-ivoryText">
+                            Hi, I'm <span class="heading-gradient">Aishanaya Choudhary</span>
+                        </h1>
+
+                        <p class="text-lg sm:text-xl font-medium text-softLavender/90">
+                            Computer Science Engineering Student | Generative AI Enthusiast
+                        </p>
+
+                        <p class="text-mutedGrey leading-relaxed max-w-2xl text-base sm:text-[17px]">
+                            Building a strong foundation in programming, data analysis, and Machine Learning while exploring how Generative AI can solve meaningful real-world challenges.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                            <button onclick="navigateTo('projects')" class="px-6 py-3 rounded-xl bg-richPurple hover:bg-richPurpleHover text-white font-semibold text-sm transition glow-btn">
+                                Explore My Projects
+                            </button>
+                            <button onclick="navigateTo('about')" class="px-6 py-3 rounded-xl bg-charcoal border border-richPurple/40 text-softLavender hover:border-softLavender hover:bg-richPurple/10 font-medium text-sm transition">
+                                About Me
+                            </button>
+                            <button onclick="navigateTo('contact')" class="px-5 py-3 rounded-xl text-mutedGrey hover:text-ivoryText hover:bg-charcoal font-medium text-sm transition">
+                                Contact Me <i class="fa-solid fa-arrow-right ml-1.5 text-xs text-softLavender"></i>
+                            </button>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="pt-5 flex flex-wrap items-center gap-5 text-sm text-mutedGrey border-t border-richPurple/15">
+                            <a href="https://github.com/aishanayachoudhary" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 hover:text-softLavender transition font-medium">
+                                <i class="fa-brands fa-github text-lg text-richPurple"></i>
+                                <span>GitHub</span>
+                            </a>
+                            <span class="text-richPurple/30">|</span>
+                            <a href="https://www.linkedin.com/in/aishanaya-choudhary/" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 hover:text-softLavender transition font-medium">
+                                <i class="fa-brands fa-linkedin text-lg text-richPurple"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <span class="text-richPurple/30">|</span>
+                            <a href="mailto:aishanayachoudhary@gmail.com" class="flex items-center space-x-2 hover:text-softLavender transition font-medium">
+                                <i class="fa-regular fa-envelope text-lg text-richPurple"></i>
+                                <span class="hidden sm:inline">aishanayachoudhary@gmail.com</span>
+                                <span class="sm:hidden">Email</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Profile Photograph Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-sm">
+                            <div class="absolute -inset-3 bg-gradient-to-tr from-richPurple/25 via-softLavender/10 to-transparent rounded-3xl blur-sm transform rotate-2"></div>
+                            <div class="relative surface-card p-3 rounded-2xl">
+                                <div class="aspect-[4/5] w-full rounded-xl bg-obsidian flex flex-col items-center justify-center overflow-hidden relative border border-richPurple/20">
+                                    <img id="profile-photo-preview" src="https://drive.google.com/thumbnail?id=1rxyA2ZjCF29jZeTR1mCQt8itNIoK86vp&sz=w1000" onerror="this.onerror=null; this.src='https://placehold.co/480x600/11111B/B794F6?text=Aishanaya+Choudhary';" alt="Aishanaya Choudhary Profile Photograph" class="w-full h-full object-cover object-top">
+                                </div>
+                                <div class="pt-3.5 pb-1 px-2 flex justify-between items-center text-xs text-mutedGrey">
+                                    <span class="font-semibold text-ivoryText">Aishanaya Choudhary</span>
+                                    <span class="text-softLavender">Delhi, India</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Introduction & 15-Second Self Introduction Section -->
+            <div class="bg-charcoal/70 py-16 mt-4 border-t border-b border-richPurple/20">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                    <div class="text-center space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Introduction</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold heading-gradient">Welcome to My Portfolio</h2>
+                        <p class="text-mutedGrey leading-relaxed text-base max-w-3xl mx-auto">
+                            I am a Computer Science Engineering student specialising in Generative AI at Manav Rachna University. I enjoy exploring technology, developing my programming skills and learning how Artificial Intelligence can solve real-world problems. I believe in continuous learning and gaining practical experience through projects and collaborative activities.
+                        </p>
+                    </div>
+
+                    <!-- 15-Second Self Introduction Video Card -->
+                    <div class="surface-card rounded-2xl p-4 sm:p-5 max-w-2xl mx-auto">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-softLavender flex items-center space-x-2">
+                                <i class="fa-solid fa-video text-richPurple"></i>
+                                <span>15 second self introduction</span>
+                            </span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-richPurple/20 text-softLavender border border-richPurple/30 font-medium">0:15</span>
+                        </div>
+
+                        <div class="relative w-full aspect-video min-h-[320px] sm:min-h-[380px] rounded-xl bg-obsidian overflow-hidden border border-richPurple/25">
+                            <!-- Clean Poster Frame (Shown Before Playback) -->
+                            <div id="intro-video-poster" onclick="startIntroVideo()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')startIntroVideo()" class="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-obsidian via-charcoal to-obsidian group">
+                                <img src="https://drive.google.com/thumbnail?id=1rxyA2ZjCF29jZeTR1mCQt8itNIoK86vp&sz=w1000" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-top opacity-20 blur-[2px] scale-105 transition duration-300 group-hover:opacity-25">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/75 to-richPurple/20"></div>
+                                <div class="relative z-10 flex flex-col items-center space-y-4 max-w-sm">
+                                    <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-softLavender/70 shadow-[0_0_24px_rgba(139,92,246,0.45)]">
+                                        <img src="https://drive.google.com/thumbnail?id=1rxyA2ZjCF29jZeTR1mCQt8itNIoK86vp&sz=w1000" onerror="this.onerror=null; this.src='https://placehold.co/200x200/11111B/B794F6?text=AC';" alt="Aishanaya Choudhary" class="w-full h-full object-cover object-top">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <p class="text-[11px] font-bold uppercase tracking-widest text-softLavender">AI Avatar Introduction • 0:15</p>
+                                        <h3 class="text-lg sm:text-xl font-heading font-bold text-ivoryText">Aishanaya Choudhary</h3>
+                                        <p class="text-xs text-mutedGrey">B.Tech CSE (Generative AI) • Manav Rachna University</p>
+                                    </div>
+                                    <span class="inline-flex items-center space-x-2.5 px-5 py-2.5 rounded-full bg-richPurple group-hover:bg-richPurpleHover text-white text-xs sm:text-sm font-semibold transition glow-btn">
+                                        <i class="fa-solid fa-play text-xs"></i>
+                                        <span>Play Introduction Video</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Google Drive Video Player (Loaded on Play) -->
+                            <iframe id="intro-video-iframe" data-src="https://drive.google.com/file/d/1iP1UZ8VC8OywK7fxsqCtUKUNhDY-QpOQ/preview" class="hidden absolute inset-0 w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen title="15 second self introduction"></iframe>
+                        </div>
+                        <p id="intro-video-caption" class="text-[11px] text-mutedGrey mt-3 text-center">
+                            Watch my 15-second self introduction video above or <a href="https://drive.google.com/file/d/1iP1UZ8VC8OywK7fxsqCtUKUNhDY-QpOQ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-softLavender hover:underline font-medium">open in Google Drive</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2: ABOUT ME                                          -->
+        <!-- ========================================================= -->
+        <section id="page-about" class="page-section">
+            <div class="bg-charcoal/80 border-b border-richPurple/20 py-12">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Personal &amp; Academic Profile</span>
+                    <h1 class="text-3xl sm:text-4xl font-bold heading-gradient mt-1">About Me</h1>
+                    <p class="text-mutedGrey mt-2 text-base">Academic Focus, Technical Curiosity &amp; Creative Interests</p>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Left Column: Academic Snapshot Card -->
+                    <div class="lg:col-span-4 surface-card rounded-2xl p-6 space-y-5">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-richPurple to-softLavender text-obsidian flex items-center justify-center text-2xl font-bold font-heading shadow-md">
+                            AC
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-ivoryText">Aishanaya Choudhary</h3>
+                            <p class="text-sm text-softLavender font-medium">B.Tech CSE (Generative AI)</p>
+                        </div>
+                        <hr class="border-richPurple/20">
+                        <ul class="space-y-3 text-sm text-mutedGrey">
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-building-columns text-richPurple mt-1 w-4"></i>
+                                <span>Manav Rachna University (2025–2029)</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-book-open text-richPurple mt-1 w-4"></i>
+                                <span>Currently in 3rd Semester</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-location-dot text-richPurple mt-1 w-4"></i>
+                                <span>Delhi, India</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-lightbulb text-richPurple mt-1 w-4"></i>
+                                <span>Focus: ML, Generative AI &amp; Problem Solving</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Right Column: Editorial Narrative -->
+                    <div class="lg:col-span-8 space-y-8">
+                        <div class="space-y-4">
+                            <h2 class="text-2xl font-bold text-ivoryText">Driven by Curiosity &amp; Continuous Learning</h2>
+                            <p class="text-mutedGrey leading-relaxed">
+                                I am a Computer Science Engineering student specialising in Generative AI at Manav Rachna University, currently pursuing my 3rd semester. From the beginning of my undergraduate studies, I have been fascinated by how logical programming and intelligent algorithms come together to solve practical, everyday problems.
+                            </p>
+                            <p class="text-mutedGrey leading-relaxed">
+                                My core academic focus is centered on strengthening my programming fundamentals in Python, Java, and C while systematically exploring the foundations of Machine Learning and Generative AI. I enjoy working through the complete analytical process—from understanding and cleaning raw data to evaluating how models behave under different parameters.
+                            </p>
+                        </div>
+
+                        <hr class="border-richPurple/15">
+
+                        <div class="space-y-4">
+                            <h3 class="text-xl font-bold text-ivoryText">Problem-Solving Mindset</h3>
+                            <p class="text-mutedGrey leading-relaxed">
+                                I believe that meaningful technical growth happens through hands-on practice and collaboration. Whether working on academic data analysis assignments or participating in team hackathons, I value structured thinking, clear communication, and learning from every challenge along the way.
+                            </p>
+                        </div>
+
+                        <div class="surface-card rounded-2xl p-6">
+                            <div class="flex items-center space-x-2.5 mb-2">
+                                <i class="fa-solid fa-palette text-softLavender"></i>
+                                <h3 class="text-base font-bold text-ivoryText">Creative Interests Outside Coding</h3>
+                            </div>
+                            <p class="text-sm text-mutedGrey leading-relaxed">
+                                Alongside my technical coursework, I enjoy arts and crafts as a way to unwind, explore visual creativity, and maintain a balanced perspective outside engineering studies.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3: EDUCATION                                         -->
+        <!-- ========================================================= -->
+        <section id="page-education" class="page-section">
+            <div class="bg-charcoal/80 border-b border-richPurple/20 py-12">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Academic Qualifications</span>
+                    <h1 class="text-3xl sm:text-4xl font-bold heading-gradient mt-1">Education</h1>
+                    <p class="text-mutedGrey mt-2 text-base">Institutional Background &amp; Engineering Specialisation</p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="relative border-l-2 border-richPurple/35 ml-3 sm:ml-6 space-y-10">
+
+                    <!-- Timeline Item 1 -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-richPurple ring-4 ring-richPurple/20 shadow-[0_0_12px_#8B5CF6]"></span>
+                        <div class="surface-card surface-card-interactive rounded-2xl p-6 sm:p-8">
+                            <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                                <div>
+                                    <span class="inline-block px-3 py-1 rounded-full bg-richPurple/15 border border-richPurple/30 text-softLavender text-xs font-semibold mb-2.5">
+                                        2025 – 2029 • Currently in 3rd Semester
+                                    </span>
+                                    <h2 class="text-xl sm:text-2xl font-bold text-ivoryText">Manav Rachna University</h2>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-richPurple/15 border border-richPurple/25 text-softLavender flex items-center justify-center">
+                                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                                </div>
+                            </div>
+                            <p class="text-base font-semibold text-softLavender mb-3">
+                                B.Tech in Computer Science Engineering — Specialisation: Generative AI
+                            </p>
+                            <p class="text-sm sm:text-base text-mutedGrey leading-relaxed">
+                                Pursuing undergraduate studies focused on core computer science fundamentals, programming languages (Python, Java, C), data analysis, and foundational concepts in Machine Learning and Generative AI.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-softLavender ring-4 ring-softLavender/15"></span>
+                        <div class="surface-card rounded-2xl p-6 sm:p-8">
+                            <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                                <div>
+                                    <span class="inline-block px-3 py-1 rounded-full bg-obsidian border border-richPurple/25 text-mutedGrey text-xs font-semibold mb-2.5">
+                                        Graduated in 2025
+                                    </span>
+                                    <h2 class="text-xl sm:text-2xl font-bold text-ivoryText">Apeejay School, Panchsheel Park</h2>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-obsidian border border-richPurple/25 text-softLavender flex items-center justify-center">
+                                    <i class="fa-solid fa-school text-base"></i>
+                                </div>
+                            </div>
+                            <p class="text-base font-medium text-ivoryText/90 mb-2">
+                                School Education • New Delhi, India
+                            </p>
+                            <p class="text-sm sm:text-base text-mutedGrey leading-relaxed">
+                                Completed secondary and senior secondary school education, developing strong analytical reasoning, academic discipline, and readiness for undergraduate engineering.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 4: TECHNICAL SKILLS                                  -->
+        <!-- ========================================================= -->
+        <section id="page-skills" class="page-section">
+            <div class="bg-charcoal/80 border-b border-richPurple/20 py-12">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Capabilities &amp; Stack</span>
+                    <h1 class="text-3xl sm:text-4xl font-bold heading-gradient mt-1">Technical Skills</h1>
+                    <p class="text-mutedGrey mt-2 text-base">Programming Languages, AI Foundations &amp; Analytical Tools</p>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <!-- Category 1: Programming -->
+                    <div class="surface-card surface-card-interactive rounded-2xl p-7 border-t-2 border-t-richPurple flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-richPurple/15 border border-richPurple/30 text-softLavender flex items-center justify-center mb-5">
+                                <i class="fa-solid fa-code text-xl"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-ivoryText mb-2">Programming</h2>
+                            <p class="text-sm text-mutedGrey mb-6">
+                                Core programming languages practiced for algorithmic logic, structured coding, and data manipulation.
+                            </p>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3 p-3 rounded-xl bg-obsidian/80 border border-richPurple/20">
+                                    <i class="fa-brands fa-python text-softLavender text-lg w-5 text-center"></i>
+                                    <span class="font-semibold text-ivoryText text-sm">Python</span>
+                                </div>
+                                <div class="flex items-center space-x-3 p-3 rounded-xl bg-obsidian/80 border border-richPurple/20">
+                                    <i class="fa-brands fa-java text-softLavender text-lg w-5 text-center"></i>
+                                    <span class="font-semibold text-ivoryText text-sm">Java</span>
+                                </div>
+                                <div class="flex items-center space-x-3 p-3 rounded-xl bg-obsidian/80 border border-richPurple/20">
+                                    <i class="fa-solid fa-terminal text-softLavender text-base w-5 text-center"></i>
+                                    <span class="font-semibold text-ivoryText text-sm">C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: AI and Data Science -->
+                    <div class="surface-card surface-card-interactive rounded-2xl p-7 border-t-2 border-t-richPurple flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-richPurple/15 border border-richPurple/30 text-softLavender flex items-center justify-center mb-5">
+                                <i class="fa-solid fa-brain text-xl"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-ivoryText mb-2">AI and Data Science</h2>
+                            <p class="text-sm text-mutedGrey mb-6">
+                                Foundational domains explored through university coursework, data preprocessing, and model experimentation.
+                            </p>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3 p-3 rounded-xl bg-obsidian/80 border border-richPurple/20">
+                                    <i class="fa-solid fa-chart-line text-softLavender text-base w-5 text-center"></i>
+                                    <span class="font-semibold text-ivoryText text-sm">Machine Learning</span>
+                                </div>
+                                <div class="flex items-center space-x-3 p-3 rounded-xl bg-obsidian/80 border border-richPurple/20">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-softLavender text-base w-5 text-center"></i>
+                                    <span class="font-semibold text-ivoryText text-sm">Generative AI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Tools -->
+                    <div class="surface-card surface-card-interactive rounded-2xl p-7 border-t-2 border-t-richPurple flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-richPurple/15 border border-richPurple/30 text-softLavender flex items-center justify-center mb-5">
+                                <i class="fa-solid fa-screwdriver-wrench text-xl"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-ivoryText mb-2">Tools</h2>
+                            <p class="text-sm text-mutedGrey mb-6">
+                                Cloud notebook and development environments utilized for writing Python scripts, EDA, and training models.
+                            </p>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3 p-3 rounded-xl bg-obsidian/80 border border-richPurple/20">
+                                    <i class="fa-solid fa-laptop-code text-softLavender text-base w-5 text-center"></i>
+                                    <span class="font-semibold text-ivoryText text-sm">Google Colab</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Certifications & Verified Badges Section -->
+                <div class="mt-14 pt-6 space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <span class="h-px flex-1 bg-richPurple/25"></span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-softLavender px-3.5 py-1 rounded-full bg-charcoal border border-richPurple/30">
+                            Certifications &amp; Badges
+                        </span>
+                        <span class="h-px flex-1 bg-richPurple/25"></span>
+                    </div>
+
+                    <div class="max-w-2xl mx-auto surface-card surface-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+                        <div class="w-32 h-36 shrink-0 flex items-center justify-center relative">
+                            <img id="gcp-badge-img" src="google-cloud-computing-foundations-certificate (2).png" onerror="this.style.display='none'; document.getElementById('gcp-badge-svg').classList.remove('hidden');" alt="Google Cloud Computing Certificate Badge" class="w-full h-full object-contain">
+                            <svg id="gcp-badge-svg" viewBox="0 0 220 250" class="hidden w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M110 8 L208 42 L192 195 L110 242 L28 195 L12 42 Z" fill="#1A1A2E" stroke="#8B5CF6" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M110 20 L196 50 L182 187 L110 229 L38 187 L24 50 Z" fill="#11111B"/>
+                                <g transform="translate(83, 48) scale(0.9)">
+                                    <path d="M38.5 14.5 L42.8 10.2 C37.8 5.8 31.3 3.2 24 3.2 C12.5 3.2 2.9 10.9 0 21.4 L6.4 23.2 C8.5 15.6 15.5 10 24 10 C29.6 10 34.7 12.2 38.5 14.5 Z" fill="#EA4335"/>
+                                    <path d="M53.2 22.8 C51.6 17.5 48.2 12.9 43.7 9.7 L39.2 14.2 C42.6 16.7 45.2 20.2 46.5 24.3 L47.2 26.5 C51.4 26.5 54.8 29.9 54.8 34.1 C54.8 38.3 51.4 41.7 47.2 41.7 L34 41.7 L34 48.5 L47.2 48.5 C55.1 48.5 61.6 42.1 61.6 34.1 C61.6 27.6 57.3 22.1 53.2 22.8 Z" fill="#4285F4"/>
+                                    <path d="M14.5 48.5 L34 48.5 L34 41.7 L14.5 41.7 C13.2 41.7 12 41.4 10.9 40.9 L6.1 45.7 C8.5 47.5 11.4 48.5 14.5 48.5 Z" fill="#34A853"/>
+                                    <path d="M14.5 20.2 C6.6 20.2 0.1 26.6 0.1 34.6 C0.1 39.2 2.3 43.3 5.7 45.9 L10.6 41 C8.4 39.6 6.9 37.3 6.9 34.6 C6.9 30.4 10.3 27 14.5 27 C17.2 27 19.5 28.5 20.9 30.7 L25.8 25.8 C23.2 22.4 19.1 20.2 14.5 20.2 Z" fill="#FBBC05"/>
+                                </g>
+                                <text x="110" y="130" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="600" fill="#F5F3FF">Google Cloud</text>
+                                <text x="110" y="153" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="600" fill="#B794F6">Computing</text>
+                                <text x="110" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.5" fill="#AAA6B8">CERTIFICATE</text>
+                            </svg>
+                        </div>
+
+                        <div class="text-center sm:text-left space-y-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-richPurple/15 border border-richPurple/30 text-softLavender text-xs font-semibold">
+                                Cloud Foundations Credential
+                            </span>
+                            <h3 class="text-xl font-bold text-ivoryText">Google Cloud Computing Certificate</h3>
+                            <p class="text-sm text-mutedGrey leading-relaxed">
+                                Completed foundational training in cloud infrastructure, core Google Cloud services, data storage, and cloud computing concepts.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 5: PROJECTS OVERVIEW                                 -->
+        <!-- ========================================================= -->
+        <section id="page-projects" class="page-section">
+            <div class="bg-charcoal/80 border-b border-richPurple/20 py-12">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Academic &amp; Hackathon Work</span>
+                    <h1 class="text-3xl sm:text-4xl font-bold heading-gradient mt-1">Projects</h1>
+                    <p class="text-mutedGrey mt-2 text-base">Machine Learning, Exploratory Data Analysis, Hackathon Builds &amp; GitHub Activity</p>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+
+                <!-- Project Cards Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                    <!-- Project Card: AQI Prediction Using Decision Tree Regression (Opens Internal Page) -->
+                    <article onclick="navigateTo('project-aqi-ml')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')navigateTo('project-aqi-ml')" class="surface-card surface-card-interactive rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 border-richPurple/35">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-softLavender">Project 02</span>
+                                <span class="px-3 py-1 rounded-full bg-richPurple/20 border border-richPurple/40 text-softLavender text-xs font-semibold">Machine Learning • Regression</span>
+                            </div>
+
+                            <h2 class="text-2xl font-bold text-ivoryText">Air Quality Index (AQI) Prediction Using Decision Tree Regression</h2>
+
+                            <p class="text-sm sm:text-base text-mutedGrey leading-relaxed">
+                                Supervised ML regression pipeline built on 29,531 multi-city records (26 Indian cities, 2015–2020) and tuned with 3-fold GridSearchCV, improving test R² from 0.8420 to 0.8989 and cutting the overfitting gap from 0.1577 to 0.0271.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-xs text-mutedGrey">Python</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-xs text-mutedGrey">Scikit-learn</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-xs text-mutedGrey">Pandas &amp; NumPy</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-xs text-mutedGrey">GridSearchCV</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-richPurple/15 flex items-center justify-between">
+                            <span class="text-xs text-softLavender font-medium">Full methodology &amp; results</span>
+                            <span class="inline-flex items-center space-x-2 text-sm font-semibold text-softLavender">
+                                <span>Open Project Page</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </span>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Small "Participated In" Hackathon Section -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <h2 class="text-lg font-bold text-ivoryText">Participated In</h2>
+                        <span class="h-px flex-1 bg-richPurple/20"></span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Hackathon 1: SIH 2026 -->
+                        <div class="surface-card surface-card-interactive rounded-2xl p-5 flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-richPurple/15 border border-richPurple/30 text-softLavender flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-shield-halved text-base"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-richPurple/15 text-softLavender border border-richPurple/30">SIH 2026 Hackathon</span>
+                                    <span class="text-xs text-mutedGrey">Team Participant</span>
+                                </div>
+                                <h3 class="text-base font-bold text-ivoryText">Honeychain Verification</h3>
+                                <p class="text-xs sm:text-sm text-mutedGrey leading-relaxed">
+                                    Collaborated in a team to design and present a structured verification solution during Smart India Hackathon 2026.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Hackathon 2: NOOR2K26 -->
+                        <div class="surface-card surface-card-interactive rounded-2xl p-5 flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-richPurple/15 border border-richPurple/30 text-softLavender flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-store text-base"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-richPurple/15 text-softLavender border border-richPurple/30">NOOR2K26 Hackathon</span>
+                                    <span class="text-xs text-mutedGrey">Team Participant</span>
+                                </div>
+                                <h3 class="text-base font-bold text-ivoryText">Bolo Bazar</h3>
+                                <p class="text-xs sm:text-sm text-mutedGrey leading-relaxed">
+                                    Built and collaborated on the Bolo Bazar project as part of the NOOR2K26 Hackathon team challenge.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GitHub Activity Section -->
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center space-x-2.5">
+                            <i class="fa-brands fa-github text-softLavender text-xl"></i>
+                            <h2 class="text-lg font-bold text-ivoryText">GitHub Activity</h2>
+                        </div>
+                        <a href="https://github.com/aishanayachoudhary" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-softLavender hover:underline">
+                            @aishanayachoudhary <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                        </a>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-4 sm:p-6">
+                        <div id="github-native-graph" class="w-full rounded-xl bg-obsidian text-mutedGrey p-4 sm:p-5 border border-richPurple/20 overflow-x-auto">
+                            <div class="min-w-[660px]">
+                                <div class="flex text-[11px] text-mutedGrey pl-9 mb-1.5 justify-between pr-2">
+                                    <span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <div class="flex flex-col justify-between text-[11px] text-mutedGrey h-[96px] py-2 pr-1">
+                                        <span>Mon</span><span>Wed</span><span>Fri</span>
+                                    </div>
+                                    <div id="github-grid-cells" class="grid grid-flow-col grid-rows-7 gap-[3px] flex-1"></div>
+                                </div>
+                                <div class="flex items-center justify-between text-[11px] text-mutedGrey mt-3 pl-9">
+                                    <span>Learn how we count contributions</span>
+                                    <div class="flex items-center space-x-1">
+                                        <span>Less</span>
+                                        <span class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22] inline-block"></span>
+                                        <span class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429] inline-block"></span>
+                                        <span class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32] inline-block"></span>
+                                        <span class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641] inline-block"></span>
+                                        <span class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353] inline-block"></span>
+                                        <span>More</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- INTERNAL PROJECT PAGE: AQI PREDICTION (DECISION TREE)     -->
+        <!-- ========================================================= -->
+        <section id="page-project-aqi-ml" class="page-section">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-b from-charcoal via-charcoal/80 to-obsidian border-b border-richPurple/25 py-12 sm:py-16">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+                    <button onclick="navigateTo('projects')" class="inline-flex items-center space-x-2 text-xs font-semibold text-softLavender hover:text-ivoryText transition">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back to All Projects</span>
+                    </button>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-full bg-richPurple/20 border border-richPurple/40 text-softLavender text-xs font-semibold">
+                            <i class="fa-solid fa-diagram-project mr-1.5 text-[11px]"></i>Machine Learning • Regression
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-charcoal border border-richPurple/25 text-mutedGrey text-xs font-medium">
+                            Decision Tree Regressor
+                        </span>
+                        <span class="text-xs text-mutedGrey">B.Tech CSE (Generative AI) Coursework</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold heading-gradient leading-tight">
+                        Air Quality Index (AQI) Prediction Using Decision Tree Regression
+                    </h1>
+
+                    <p class="text-mutedGrey text-base sm:text-lg max-w-3xl leading-relaxed">
+                        A complete supervised Machine Learning workflow designed to predict continuous AQI values from air pollutant measurements, city context, and seasonal features—systematically tuned to cut overfitting and improve test generalization.
+                    </p>
+
+                    <!-- Prominent Top Metric Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-2">
+                        <div class="surface-card rounded-xl p-4">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-mutedGrey">Dataset</p>
+                            <p class="text-xl sm:text-2xl font-bold text-ivoryText mt-1">29,531</p>
+                            <p class="text-xs text-softLavender mt-0.5">26 Indian Cities</p>
+                        </div>
+                        <div class="surface-card rounded-xl p-4 border-richPurple/40">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-mutedGrey">Tuned Test R²</p>
+                            <p class="text-xl sm:text-2xl font-bold text-softLavender mt-1">0.8989</p>
+                            <p class="text-xs text-mutedGrey mt-0.5">Up from 0.8420</p>
+                        </div>
+                        <div class="surface-card rounded-xl p-4">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-mutedGrey">Tuned RMSE</p>
+                            <p class="text-xl sm:text-2xl font-bold text-ivoryText mt-1">35.0978</p>
+                            <p class="text-xs text-mutedGrey mt-0.5">Down from 43.8898</p>
+                        </div>
+                        <div class="surface-card rounded-xl p-4">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-mutedGrey">Overfitting Gap</p>
+                            <p class="text-xl sm:text-2xl font-bold text-softLavender mt-1">0.0271</p>
+                            <p class="text-xs text-mutedGrey mt-0.5">Cut from 0.1577</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Page Body -->
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+
+                <!-- Overview & Objective -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="surface-card rounded-2xl p-6 sm:p-7 border-t-2 border-t-richPurple space-y-3">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-richPurple/15 border border-richPurple/30 text-softLavender flex items-center justify-center">
+                                <i class="fa-solid fa-wind"></i>
+                            </span>
+                            <h2 class="text-xl font-bold text-ivoryText">Project Overview</h2>
+                        </div>
+                        <p class="text-sm sm:text-base text-mutedGrey leading-relaxed">
+                            A machine learning project focused on predicting the Air Quality Index (AQI) using pollutant measurements, city information, and seasonal features. Built end-to-end in Python, it moves from raw environmental observations to an interpretable, hyperparameter-tuned regression model.
+                        </p>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-6 sm:p-7 border-t-2 border-t-softLavender space-y-3">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-richPurple/15 border border-richPurple/30 text-softLavender flex items-center justify-center">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </span>
+                            <h2 class="text-xl font-bold text-ivoryText">Objective</h2>
+                        </div>
+                        <p class="text-sm sm:text-base text-mutedGrey leading-relaxed">
+                            To build a regression model that estimates continuous AQI values and evaluate how well the model predicts air quality using different performance metrics—while diagnosing and reducing overfitting through structured hyperparameter tuning.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dataset & Tools -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-7 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-xl font-bold text-ivoryText flex items-center gap-2.5">
+                                <i class="fa-solid fa-database text-richPurple"></i>
+                                <span>Dataset</span>
+                            </h2>
+                            <span class="px-3 py-1 rounded-full bg-richPurple/15 border border-richPurple/30 text-softLavender text-xs font-semibold">January 2015 – July 2020</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                            <div class="p-3 rounded-xl bg-obsidian border border-richPurple/20">
+                                <p class="text-lg font-bold text-ivoryText">29,531</p>
+                                <p class="text-[11px] text-mutedGrey">Records</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian border border-richPurple/20">
+                                <p class="text-lg font-bold text-ivoryText">18</p>
+                                <p class="text-[11px] text-mutedGrey">Original Columns</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian border border-richPurple/20">
+                                <p class="text-lg font-bold text-ivoryText">26</p>
+                                <p class="text-[11px] text-mutedGrey">Indian Cities</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-richPurple/15 border border-richPurple/35">
+                                <p class="text-lg font-bold text-softLavender">AQI</p>
+                                <p class="text-[11px] text-ivoryText">Target Variable</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-mutedGrey">Features Included (Pollutants, City &amp; Time-Related Information)</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/30 text-softLavender text-xs font-medium">PM2.5</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/30 text-softLavender text-xs font-medium">PM10</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-ivoryText text-xs font-medium">NO</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-ivoryText text-xs font-medium">NO2</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-ivoryText text-xs font-medium">NOx</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-ivoryText text-xs font-medium">NH3</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/30 text-softLavender text-xs font-medium">CO</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-ivoryText text-xs font-medium">SO2</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-ivoryText text-xs font-medium">O3</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-ivoryText text-xs font-medium">Benzene</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-richPurple/20 text-ivoryText text-xs font-medium">Toluene</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-richPurple/10 border border-richPurple/25 text-mutedGrey text-xs font-medium">City &amp; Time Features</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7 space-y-4">
+                        <h2 class="text-xl font-bold text-ivoryText flex items-center gap-2.5">
+                            <i class="fa-solid fa-toolbox text-richPurple"></i>
+                            <span>Tools &amp; Technologies</span>
+                        </h2>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-obsidian border border-richPurple/20 text-sm">
+                                <span class="font-semibold text-ivoryText">Python &amp; Google Colab</span>
+                                <span class="text-xs text-mutedGrey">Core Environment</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-obsidian border border-richPurple/20 text-sm">
+                                <span class="font-semibold text-ivoryText">Pandas &amp; NumPy</span>
+                                <span class="text-xs text-mutedGrey">Data Manipulation</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-obsidian border border-richPurple/20 text-sm">
+                                <span class="font-semibold text-ivoryText">Matplotlib &amp; Seaborn</span>
+                                <span class="text-xs text-mutedGrey">Visualisation</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-richPurple/15 border border-richPurple/35 text-sm">
+                                <span class="font-semibold text-softLavender">Scikit-learn</span>
+                                <span class="text-xs text-ivoryText">ML Modeling &amp; Tuning</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Machine Learning Workflow Diagram & Data Preprocessing -->
+                <div class="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div class="space-y-1">
+                        <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Pipeline &amp; Preparation</span>
+                        <h2 class="text-2xl font-bold text-ivoryText">Data Preprocessing &amp; Machine Learning Workflow</h2>
+                    </div>
+
+                    <!-- Visual Flowchart -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        <div class="p-4 rounded-xl bg-obsidian border border-richPurple/25 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-richPurple text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                            <div>
+                                <p class="text-sm font-semibold text-ivoryText">Data Inspection &amp; EDA</p>
+                                <p class="text-xs text-mutedGrey mt-0.5">Examined distributions, summary statistics, and city-level trends.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-obsidian border border-richPurple/25 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-richPurple text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                            <div>
+                                <p class="text-sm font-semibold text-ivoryText">Date &amp; Data-Type Handling</p>
+                                <p class="text-xs text-mutedGrey mt-0.5">Parsed timestamps and ensured consistent numeric/categorical types.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-obsidian border border-richPurple/25 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-richPurple text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                            <div>
+                                <p class="text-sm font-semibold text-ivoryText">Missing-Value &amp; Outlier Handling</p>
+                                <p class="text-xs text-mutedGrey mt-0.5">Treated incomplete readings and capped AQI values above 500 at 500.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-obsidian border border-richPurple/25 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-richPurple text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                            <div>
+                                <p class="text-sm font-semibold text-ivoryText">Feature Engineering &amp; Encoding</p>
+                                <p class="text-xs text-mutedGrey mt-0.5">Extracted seasonal/time attributes and encoded categorical features.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-obsidian border border-richPurple/25 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-richPurple text-white text-xs font-bold flex items-center justify-center shrink-0">5</span>
+                            <div>
+                                <p class="text-sm font-semibold text-ivoryText">Correlation &amp; Mutual Information</p>
+                                <p class="text-xs text-mutedGrey mt-0.5">Removed redundant correlated features and selected key inputs via Mutual Information.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-obsidian border border-richPurple/25 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-richPurple text-white text-xs font-bold flex items-center justify-center shrink-0">6</span>
+                            <div>
+                                <p class="text-sm font-semibold text-ivoryText">80:20 Split &amp; Median Imputation</p>
+                                <p class="text-xs text-mutedGrey mt-0.5">Split data 80:20 and filled missing values using training-set medians to prevent leakage.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- High-level Flow Bar -->
+                    <div class="p-4 rounded-xl bg-obsidian/90 border border-richPurple/25 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-softLavender">
+                        <span class="px-2.5 py-1 rounded-md bg-charcoal border border-richPurple/25">Clean &amp; Engineer Features</span>
+                        <i class="fa-solid fa-arrow-right text-richPurple"></i>
+                        <span class="px-2.5 py-1 rounded-md bg-charcoal border border-richPurple/25">Mutual Info Selection</span>
+                        <i class="fa-solid fa-arrow-right text-richPurple"></i>
+                        <span class="px-2.5 py-1 rounded-md bg-charcoal border border-richPurple/25">80:20 Split + Train Medians</span>
+                        <i class="fa-solid fa-arrow-right text-richPurple"></i>
+                        <span class="px-2.5 py-1 rounded-md bg-charcoal border border-richPurple/25">Baseline Decision Tree</span>
+                        <i class="fa-solid fa-arrow-right text-richPurple"></i>
+                        <span class="px-2.5 py-1 rounded-md bg-richPurple/25 border border-richPurple/45 text-ivoryText">12 Manual + 300 GridSearchCV Tuning</span>
+                    </div>
+
+                    <!-- StandardScaler Note -->
+                    <div class="p-4 rounded-xl bg-richPurple/10 border border-richPurple/30 flex items-start gap-3 text-sm text-mutedGrey">
+                        <i class="fa-solid fa-circle-info text-softLavender mt-0.5"></i>
+                        <p>
+                            <strong class="text-ivoryText">Feature Scaling Note:</strong> <code class="px-1.5 py-0.5 rounded bg-obsidian text-softLavender text-xs">StandardScaler</code> was explored during preprocessing, but the Decision Tree Regressor was trained on <strong>unscaled features</strong> because tree-based splits are invariant to monotonic feature scaling.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Algorithm Used -->
+                <div class="surface-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Model Architecture</span>
+                        <h2 class="text-2xl font-bold text-ivoryText">Algorithm Used — Decision Tree Regressor</h2>
+                        <p class="text-sm sm:text-base text-mutedGrey leading-relaxed">
+                            A <strong class="text-ivoryText">Decision Tree Regressor</strong> is a supervised learning algorithm that predicts continuous numeric targets—such as AQI—by recursively splitting data into smaller regions using feature-based threshold conditions (for example, whether <code class="px-1.5 py-0.5 rounded bg-obsidian text-softLavender text-xs">PM2.5</code> exceeds a learned threshold). Each terminal leaf outputs a continuous AQI prediction based on the training samples in that region.
+                        </p>
+                        <p class="text-sm sm:text-base text-mutedGrey leading-relaxed">
+                            Because air pollutant concentrations interact in complex ways and do not change linearly with AQI across all ranges, Decision Trees are well-suited for learning <strong class="text-ivoryText">non-linear relationships</strong> between pollutant levels, seasonal context, and overall air quality.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-obsidian rounded-xl p-4 border border-richPurple/25">
+                        <svg viewBox="0 0 360 220" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision Tree Regressor conceptual diagram">
+                            <rect width="360" height="220" rx="10" fill="#08080D"/>
+                            <line x1="180" y1="48" x2="98" y2="104" stroke="#8B5CF6" stroke-opacity="0.65" stroke-width="1.6"/>
+                            <line x1="180" y1="48" x2="262" y2="104" stroke="#8B5CF6" stroke-opacity="0.65" stroke-width="1.6"/>
+                            <line x1="98" y1="136" x2="54" y2="176" stroke="#B794F6" stroke-opacity="0.45" stroke-width="1.4"/>
+                            <line x1="98" y1="136" x2="142" y2="176" stroke="#B794F6" stroke-opacity="0.45" stroke-width="1.4"/>
+                            <line x1="262" y1="136" x2="218" y2="176" stroke="#B794F6" stroke-opacity="0.45" stroke-width="1.4"/>
+                            <line x1="262" y1="136" x2="306" y2="176" stroke="#B794F6" stroke-opacity="0.45" stroke-width="1.4"/>
+
+                            <rect x="108" y="16" width="144" height="34" rx="8" fill="#11111B" stroke="#8B5CF6" stroke-width="1.6"/>
+                            <text x="180" y="37" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#F5F3FF">Root Split (e.g. PM2.5)</text>
+
+                            <rect x="40" y="104" width="116" height="32" rx="8" fill="#11111B" stroke="#B794F6" stroke-opacity="0.6" stroke-width="1.3"/>
+                            <text x="98" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#B794F6">Branch Condition (CO)</text>
+
+                            <rect x="204" y="104" width="116" height="32" rx="8" fill="#11111B" stroke="#B794F6" stroke-opacity="0.6" stroke-width="1.3"/>
+                            <text x="262" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#B794F6">Branch Condition (PM10)</text>
+
+                            <rect x="20" y="176" width="68" height="28" rx="6" fill="#171726" stroke="#8B5CF6" stroke-opacity="0.35"/>
+                            <text x="54" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#F5F3FF">Leaf AQI</text>
+
+                            <rect x="108" y="176" width="68" height="28" rx="6" fill="#171726" stroke="#8B5CF6" stroke-opacity="0.35"/>
+                            <text x="142" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#F5F3FF">Leaf AQI</text>
+
+                            <rect x="184" y="176" width="68" height="28" rx="6" fill="#171726" stroke="#8B5CF6" stroke-opacity="0.35"/>
+                            <text x="218" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#F5F3FF">Leaf AQI</text>
+
+                            <rect x="272" y="176" width="68" height="28" rx="6" fill="#171726" stroke="#8B5CF6" stroke-opacity="0.35"/>
+                            <text x="306" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#F5F3FF">Leaf AQI</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Model Training & Hyperparameter Tuning -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-7 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Optimization Strategy</span>
+                        <h2 class="text-2xl font-bold text-ivoryText">Model Training &amp; Hyperparameter Tuning</h2>
+                        <ul class="space-y-3 text-sm sm:text-base text-mutedGrey">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-richPurple mt-1 text-xs"></i>
+                                <span>A <strong class="text-ivoryText">baseline Decision Tree Regressor</strong> was trained first and evaluated using <strong class="text-ivoryText">MAE, RMSE, and R²</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-richPurple mt-1 text-xs"></i>
+                                <span><strong class="text-ivoryText">12 manual tuning experiments</strong> were conducted to inspect how depth and leaf constraints influenced overfitting.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-richPurple mt-1 text-xs"></i>
+                                <span><strong class="text-ivoryText">GridSearchCV with 3-fold cross-validation</strong> was then run across <strong class="text-softLavender">300 parameter combinations</strong> to select the optimal model configuration.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7 space-y-4">
+                        <h3 class="text-lg font-bold text-ivoryText flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-softLavender"></i>
+                            <span>Best Tuned Parameters</span>
+                        </h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl bg-obsidian border border-richPurple/25">
+                                <p class="text-[11px] font-mono text-mutedGrey">Criterion</p>
+                                <p class="text-sm sm:text-base font-bold font-mono text-softLavender mt-1">squared_error</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-obsidian border border-richPurple/25">
+                                <p class="text-[11px] font-mono text-mutedGrey">Max depth</p>
+                                <p class="text-xl font-bold text-ivoryText mt-0.5">12</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-obsidian border border-richPurple/25">
+                                <p class="text-[11px] font-mono text-mutedGrey">Min samples / leaf</p>
+                                <p class="text-xl font-bold text-ivoryText mt-0.5">16</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-obsidian border border-richPurple/25">
+                                <p class="text-[11px] font-mono text-mutedGrey">Min samples to split</p>
+                                <p class="text-xl font-bold text-ivoryText mt-0.5">50</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Evaluation and Results -->
+                <div class="space-y-6">
+                    <div class="space-y-1">
+                        <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Performance &amp; Generalization</span>
+                        <h2 class="text-2xl font-bold text-ivoryText">Model Evaluation and Results</h2>
+                        <p class="text-sm text-mutedGrey">
+                            Lower MAE and RMSE indicate smaller prediction errors, while a higher R² score indicates stronger explanatory performance on unseen test data.
+                        </p>
+                    </div>
+
+                    <!-- Comparison Table -->
+                    <div class="surface-card rounded-2xl overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-obsidian border-b border-richPurple/25 text-xs uppercase tracking-wider text-softLavender">
+                                    <tr>
+                                        <th class="px-6 py-4 font-semibold">Metric</th>
+                                        <th class="px-6 py-4 font-semibold text-right">Before Tuning</th>
+                                        <th class="px-6 py-4 font-semibold text-right">After Tuning</th>
+                                        <th class="px-6 py-4 font-semibold text-right">Improvement</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-richPurple/15">
+                                    <tr>
+                                        <td class="px-6 py-4 font-semibold text-ivoryText">MAE</td>
+                                        <td class="px-6 py-4 text-right text-mutedGrey">24.4791</td>
+                                        <td class="px-6 py-4 text-right font-bold text-softLavender">20.5533</td>
+                                        <td class="px-6 py-4 text-right text-softLavender font-medium">-3.9258 (16.04% lower error)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 font-semibold text-ivoryText">RMSE</td>
+                                        <td class="px-6 py-4 text-right text-mutedGrey">43.8898</td>
+                                        <td class="px-6 py-4 text-right font-bold text-softLavender">35.0978</td>
+                                        <td class="px-6 py-4 text-right text-softLavender font-medium">-8.7920 (20.03% lower error)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 font-semibold text-ivoryText">R² Score</td>
+                                        <td class="px-6 py-4 text-right text-mutedGrey">0.8420</td>
+                                        <td class="px-6 py-4 text-right font-bold text-softLavender">0.8989</td>
+                                        <td class="px-6 py-4 text-right text-softLavender font-medium">+0.0569 gain</td>
+                                    </tr>
+                                    <tr class="bg-richPurple/5">
+                                        <td class="px-6 py-4 font-semibold text-ivoryText">Train-Test R² Gap (Overfitting)</td>
+                                        <td class="px-6 py-4 text-right text-mutedGrey">0.1577</td>
+                                        <td class="px-6 py-4 text-right font-bold text-softLavender">0.0271</td>
+                                        <td class="px-6 py-4 text-right text-softLavender font-medium">-0.1306 (82.82% gap reduction)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Visual Charts -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Chart 1: MAE & RMSE -->
+                        <div class="surface-card rounded-2xl p-6 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-base font-bold text-ivoryText">Error Reduction (MAE &amp; RMSE)</h3>
+                                <div class="flex items-center gap-3 text-[11px]">
+                                    <span class="inline-flex items-center gap-1.5 text-mutedGrey"><span class="w-2.5 h-2.5 rounded-xs bg-[#4C495E] inline-block"></span>Before</span>
+                                    <span class="inline-flex items-center gap-1.5 text-softLavender font-medium"><span class="w-2.5 h-2.5 rounded-xs bg-richPurple inline-block"></span>After</span>
+                                </div>
+                            </div>
+
+                            <svg viewBox="0 0 420 230" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before and after tuning MAE and RMSE comparison chart">
+                                <rect width="420" height="230" rx="10" fill="#08080D"/>
+                                <g stroke="#8B5CF6" stroke-opacity="0.16" stroke-width="1">
+                                    <line x1="55" y1="185" x2="395" y2="185"/>
+                                    <line x1="55" y1="154" x2="395" y2="154" stroke-dasharray="3 3"/>
+                                    <line x1="55" y1="123" x2="395" y2="123" stroke-dasharray="3 3"/>
+                                    <line x1="55" y1="92" x2="395" y2="92" stroke-dasharray="3 3"/>
+                                    <line x1="55" y1="61" x2="395" y2="61" stroke-dasharray="3 3"/>
+                                    <line x1="55" y1="30" x2="395" y2="30" stroke-dasharray="3 3"/>
+                                </g>
+                                <g font-family="Inter, sans-serif" font-size="10" fill="#AAA6B8" text-anchor="end">
+                                    <text x="48" y="189">0</text><text x="48" y="158">10</text><text x="48" y="127">20</text><text x="48" y="96">30</text><text x="48" y="65">40</text><text x="48" y="34">50</text>
+                                </g>
+                                <!-- MAE -->
+                                <rect x="92" y="109.1" width="44" height="75.9" rx="4" fill="#4C495E"/>
+                                <text x="114" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#AAA6B8">24.4791</text>
+                                <rect x="144" y="121.3" width="44" height="63.7" rx="4" fill="#8B5CF6"/>
+                                <text x="166" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#B794F6">20.5533</text>
+                                <!-- RMSE -->
+                                <rect x="252" y="48.9" width="44" height="136.1" rx="4" fill="#4C495E"/>
+                                <text x="274" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#AAA6B8">43.8898</text>
+                                <rect x="304" y="76.2" width="44" height="108.8" rx="4" fill="#8B5CF6"/>
+                                <text x="326" y="69" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#B794F6">35.0978</text>
+
+                                <text x="140" y="208" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="12" font-weight="700" fill="#F5F3FF">MAE</text>
+                                <text x="300" y="208" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="12" font-weight="700" fill="#F5F3FF">RMSE</text>
+                            </svg>
+                        </div>
+
+                        <!-- Chart 2: R2 & Overfitting Gap -->
+                        <div class="surface-card rounded-2xl p-6 space-y-5 flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-ivoryText">Test R² &amp; Overfitting Reduction</h3>
+
+                                <!-- R2 Progress Bars -->
+                                <div class="p-4 rounded-xl bg-obsidian border border-richPurple/20 space-y-3">
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-mutedGrey font-medium">Test R² Before Tuning</span>
+                                        <span class="font-bold text-mutedGrey">0.8420</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-charcoal rounded-full overflow-hidden">
+                                        <div class="h-full bg-[#4C495E] rounded-full" style="width: 84.2%;"></div>
+                                    </div>
+
+                                    <div class="flex justify-between text-xs pt-1">
+                                        <span class="text-ivoryText font-semibold">Test R² After Tuning</span>
+                                        <span class="font-bold text-softLavender">0.8989</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-charcoal rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-richPurple to-softLavender rounded-full" style="width: 89.89%;"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Overfitting Comparison Bars -->
+                                <div class="p-4 rounded-xl bg-obsidian border border-richPurple/20 space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-semibold text-ivoryText">Train-Test R² Gap (Lower = Less Overfitting)</span>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-mutedGrey">Baseline Train-Test R² Gap</span>
+                                            <span class="font-bold text-mutedGrey">0.1577</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-charcoal rounded-full overflow-hidden">
+                                            <div class="h-full bg-[#4C495E] rounded-full" style="width: 78.8%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-ivoryText font-semibold">Tuned Train-Test R² Gap</span>
+                                            <span class="font-bold text-softLavender">0.0271</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-charcoal rounded-full overflow-hidden">
+                                            <div class="h-full bg-richPurple rounded-full" style="width: 13.5%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Importance -->
+                <div class="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Model Interpretability</span>
+                            <h2 class="text-2xl font-bold text-ivoryText mt-1">Feature Importance</h2>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-richPurple/15 border border-richPurple/30 text-softLavender text-xs font-semibold">Top 3 Influential Predictors</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-xl bg-obsidian border border-richPurple/35 flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-9 h-9 rounded-xl bg-richPurple text-white font-bold text-sm flex items-center justify-center">1</span>
+                                <div>
+                                    <h3 class="text-base font-bold text-ivoryText">PM2.5</h3>
+                                    <p class="text-xs text-mutedGrey">Primary predictive contributor</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-smog text-softLavender"></i>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-obsidian border border-richPurple/25 flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-9 h-9 rounded-xl bg-richPurple/70 text-white font-bold text-sm flex items-center justify-center">2</span>
+                                <div>
+                                    <h3 class="text-base font-bold text-ivoryText">CO</h3>
+                                    <p class="text-xs text-mutedGrey">Second highest contributor</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-cloud text-softLavender"></i>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-obsidian border border-richPurple/20 flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-9 h-9 rounded-xl bg-charcoal border border-richPurple/40 text-softLavender font-bold text-sm flex items-center justify-center">3</span>
+                                <div>
+                                    <h3 class="text-base font-bold text-ivoryText">PM10</h3>
+                                    <p class="text-xs text-mutedGrey">Third highest contributor</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-wind text-softLavender"></i>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-mutedGrey border-t border-richPurple/15 pt-4">
+                        <strong class="text-ivoryText">Important Distinction:</strong> Feature importance reflects how much each pollutant contributed to reducing split error within the Decision Tree Regressor—it represents <strong class="text-softLavender">predictive contribution, not causation</strong>.
+                    </p>
+                </div>
+
+                <!-- Conclusion & Limitations -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Conclusion -->
+                    <div class="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7 border-l-4 border-l-richPurple space-y-3">
+                        <div class="flex items-center space-x-2.5">
+                            <i class="fa-solid fa-circle-check text-softLavender text-lg"></i>
+                            <h2 class="text-xl font-bold text-ivoryText">Conclusion</h2>
+                        </div>
+                        <p class="text-sm sm:text-base text-mutedGrey leading-relaxed">
+                            Hyperparameter tuning improved the Decision Tree model's test performance (MAE <strong class="text-ivoryText">24.4791 → 20.5533</strong>, RMSE <strong class="text-ivoryText">43.8898 → 35.0978</strong>, R² <strong class="text-ivoryText">0.8420 → 0.8989</strong>), reduced the train-test overfitting gap from <strong class="text-ivoryText">0.1577 to 0.0271</strong>, and produced stronger AQI predictions on the test dataset.
+                        </p>
+                        <p class="text-sm text-softLavender/90 leading-relaxed pt-1">
+                            The model can support air-quality analysis and educational exploration, but is not a replacement for official AQI measurements.
+                        </p>
+                    </div>
+
+                    <!-- Limitations -->
+                    <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-7 space-y-4">
+                        <div class="flex items-center space-x-2.5">
+                            <i class="fa-solid fa-triangle-exclamation text-softLavender text-lg"></i>
+                            <h2 class="text-xl font-bold text-ivoryText">Limitations</h2>
+                        </div>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-mutedGrey">
+                            <li class="p-3 rounded-xl bg-obsidian border border-richPurple/20 flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-dot text-richPurple mt-1.5 text-[9px]"></i>
+                                <span>Model performance may vary for new cities or different time periods.</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-obsidian border border-richPurple/20 flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-dot text-richPurple mt-1.5 text-[9px]"></i>
+                                <span>Decision Trees can overfit without proper hyperparameter tuning.</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-obsidian border border-richPurple/20 flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-dot text-richPurple mt-1.5 text-[9px]"></i>
+                                <span>Feature importance indicates predictive contribution and does not establish causation.</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-obsidian border border-richPurple/20 flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-dot text-richPurple mt-1.5 text-[9px]"></i>
+                                <span>Data quality, missing values, or repeated pollutant readings can affect predictions.</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-obsidian border border-richPurple/20 flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-dot text-richPurple mt-1.5 text-[9px]"></i>
+                                <span>Random splitting of daily time-series data may give optimistic estimates for future forecasting.</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-obsidian border border-richPurple/20 flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-dot text-richPurple mt-1.5 text-[9px]"></i>
+                                <span>AQI values above 500 were capped at 500 during preprocessing.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Project Files -->
+                <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div class="space-y-2 border-b border-richPurple/20 pb-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Supporting Resources</span>
+                        <h2 class="text-2xl font-bold text-ivoryText">Project Files</h2>
+                        <p class="text-sm text-mutedGrey">Report, poster, notebook, and experiment log for this machine learning project.</p>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="assets/ml-bakeoff/project-report.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-richPurple hover:bg-richPurpleHover text-white font-medium text-sm transition glow-btn inline-flex items-center gap-2">
+                                <i class="fa-regular fa-file-pdf"></i><span>Open Project Report</span>
+                            </a>
+                            <a href="https://docs.google.com/document/d/1VKK3T1x-YcKmD4my64FzAkqy8Wsd_Yoy/edit?usp=sharing&ouid=116350365913611191774&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian border border-richPurple/35 text-softLavender hover:border-softLavender text-sm font-medium transition inline-flex items-center gap-2">
+                                <i class="fa-regular fa-file-lines"></i><span>Google Docs</span>
+                            </a>
+                            <a href="https://colab.research.google.com/drive/1d4I9Eg9fh_DB4NnyAO_z5btpOdeJJAxu?usp=sharing" target="_blank" rel="noopener noreferrer" title="Open in Colab" class="inline-flex items-center rounded-lg overflow-hidden border border-richPurple/40 hover:border-softLavender transition shadow-sm">
+                                <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" class="h-8 w-auto block">
+                            </a>
+                            <a href="assets/ml-bakeoff/ml-bakeoff.ipynb" download="ML_Bakeoff.ipynb" class="px-4 py-2.5 rounded-xl bg-obsidian border border-richPurple/35 text-softLavender hover:border-softLavender text-sm font-medium transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-download"></i><span>Notebook (.ipynb)</span>
+                            </a>
+                            <a href="assets/ml-bakeoff/notebook.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian border border-richPurple/35 text-softLavender hover:border-softLavender text-sm font-medium transition inline-flex items-center gap-2">
+                                <i class="fa-regular fa-file-pdf"></i><span>Notebook PDF</span>
+                            </a>
+                            <a href="assets/ml-bakeoff/project-poster.png" download="ML_Bakeoff_Project_Poster.png" class="px-4 py-2.5 rounded-xl bg-obsidian border border-richPurple/35 text-softLavender hover:border-softLavender text-sm font-medium transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-download"></i><span>Download Poster</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <h3 class="text-lg font-bold text-ivoryText">Project Report</h3>
+                            <div class="w-full overflow-hidden rounded-xl border border-richPurple/25 bg-obsidian">
+                                <iframe src="assets/ml-bakeoff/project-report.pdf" class="block h-[460px] w-full border-0 sm:h-[620px]" title="Project Report PDF" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="text-lg font-bold text-ivoryText">Project Poster</h3>
+                            <div class="flex min-h-[240px] items-center justify-center overflow-hidden rounded-xl border border-richPurple/25 bg-obsidian p-2 sm:p-4">
+                                <img src="assets/ml-bakeoff/project-poster.png" alt="Machine learning project poster comparing four models" class="mx-auto block h-auto max-h-[85vh] w-full object-contain" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <details class="group overflow-hidden rounded-xl border border-richPurple/25 bg-obsidian">
+                        <summary class="flex cursor-pointer select-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-softLavender transition hover:text-ivoryText">
+                            <span class="inline-flex items-center gap-2"><i class="fa-regular fa-file-pdf text-richPurple"></i>Preview notebook PDF</span>
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
+                        </summary>
+                        <div class="border-t border-richPurple/20">
+                            <iframe src="assets/ml-bakeoff/notebook.pdf" class="block h-[460px] w-full border-0 sm:h-[600px]" title="Notebook PDF Preview" loading="lazy"></iframe>
+                        </div>
+                    </details>
+
+                    <div class="space-y-4 border-t border-richPurple/20 pt-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <h3 class="text-lg font-bold text-ivoryText">Experiment Log</h3>
+                                <p class="text-sm text-mutedGrey">Download the full spreadsheet or expand the preview.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <a href="assets/ml-bakeoff/log.xlsx" download="ML_Bakeoff_Log.xlsx" class="px-4 py-2.5 rounded-xl bg-richPurple hover:bg-richPurpleHover text-white text-sm font-medium transition glow-btn inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-file-excel"></i><span>Download Log (.xlsx)</span>
+                                </a>
+                                <a href="https://docs.google.com/spreadsheets/d/1u6tNlXDLXHtKUjcCeIJvRFIeCkn5_Yvd/edit?usp=sharing&ouid=116350365913611191774&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian border border-richPurple/35 text-softLavender hover:border-softLavender text-sm font-medium transition inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i><span>Open in Google Sheets</span>
+                                </a>
+                            </div>
+                        </div>
+                        <details class="group overflow-hidden rounded-xl border border-richPurple/25 bg-obsidian">
+                            <summary class="flex cursor-pointer select-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-softLavender transition hover:text-ivoryText">
+                                <span class="inline-flex items-center gap-2"><i class="fa-solid fa-table-list text-richPurple"></i>Preview log</span>
+                                <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="max-h-[32rem] overflow-auto border-t border-richPurple/20">
+                                <table class="w-full min-w-[980px] text-left text-xs sm:text-sm">
+                                    <caption class="caption-top px-4 py-3 text-left font-semibold text-ivoryText">Parameter Impact Analysis — Based on Decision Tree Tuning Log</caption>
+                                    <thead class="sticky top-0 bg-charcoal text-softLavender">
+                                        <tr>
+                                            <th scope="col" class="px-4 py-3 font-semibold">Parameter</th>
+                                            <th scope="col" class="px-4 py-3 font-semibold">Description</th>
+                                            <th scope="col" class="px-4 py-3 font-semibold">Experiment Results (Test R²)</th>
+                                            <th scope="col" class="px-4 py-3 font-semibold">Observed Impact</th>
+                                            <th scope="col" class="px-4 py-3 font-semibold">Recommendation</th>
+                                            <th scope="col" class="px-4 py-3 font-semibold">Sensitivity</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-richPurple/15 text-mutedGrey">
+                                        <tr class="align-top hover:bg-richPurple/5">
+                                            <td class="max-w-[12rem] whitespace-pre-line px-4 py-3">max_depth
+(Tree Depth)</td>
+                                            <td class="max-w-[15rem] whitespace-pre-line px-4 py-3">Maximum number of split levels in the tree.</td>
+                                            <td class="max-w-[18rem] whitespace-pre-line px-4 py-3">(min_split=2, min_leaf=1)
+Unset (DT_01): 0.8420
+Depth=3: 0.8166
+Depth=5: 0.8701
+Depth=8: 0.8908
+Depth=10: 0.8874
+Depth=15: 0.8640</td>
+                                            <td class="max-w-[20rem] whitespace-pre-line px-4 py-3">Test R² peaked at depth 8, then fell as depth grew.
+Train–test gap widened from 0.0032 (depth 3) to 0.1109 (depth 15).
+Depth 3 underfits (Train R² only 0.8198).</td>
+                                            <td class="max-w-[18rem] whitespace-pre-line px-4 py-3">Use depth 8–10.
+Avoid depth 15 or unset with min_split=2 and min_leaf=1.</td>
+                                            <td class="px-4 py-3">Very High</td>
+                                        </tr>
+                                        <tr class="align-top hover:bg-richPurple/5">
+                                            <td class="max-w-[12rem] whitespace-pre-line px-4 py-3">min_split
+(Min Samples to Split)</td>
+                                            <td class="max-w-[15rem] whitespace-pre-line px-4 py-3">Minimum samples a node needs before it can be split.</td>
+                                            <td class="max-w-[18rem] whitespace-pre-line px-4 py-3">(changed together with min_leaf)
+Depth 10:
+split=2: 0.8874
+split=10: 0.8951
+split=20: 0.8984
+split=50: 0.8998
+Depth 15:
+split=2: 0.8640
+split=20: 0.8935</td>
+                                            <td class="max-w-[20rem] whitespace-pre-line px-4 py-3">Raising min_split (with min_leaf) improved Test R² at both depths.
+Gap at depth 10 fell from 0.0577 to 0.0220; at depth 15 from 0.1109 to 0.0519.
+Biggest gain was on the deepest tree.</td>
+                                            <td class="max-w-[18rem] whitespace-pre-line px-4 py-3">Use 20–50 for depth ≥10.
+Values above 50 not tested.</td>
+                                            <td class="px-4 py-3">Medium-High</td>
+                                        </tr>
+                                        <tr class="align-top hover:bg-richPurple/5">
+                                            <td class="max-w-[12rem] whitespace-pre-line px-4 py-3">min_leaf
+(Min Samples per Leaf)</td>
+                                            <td class="max-w-[15rem] whitespace-pre-line px-4 py-3">Minimum samples required in each leaf node.</td>
+                                            <td class="max-w-[18rem] whitespace-pre-line px-4 py-3">(changed together with min_split)
+Depth 10:
+leaf=1: 0.8874
+leaf=4: 0.8951
+leaf=8: 0.8984
+leaf=16: 0.8998
+Depth 8:
+leaf=1: 0.8908
+leaf=16: 0.8952</td>
+                                            <td class="max-w-[20rem] whitespace-pre-line px-4 py-3">Larger leaves smoothed predictions and shrank the train–test gap.
+At depth 8, leaf=16 cut the gap from 0.0363 to 0.0204.
+At depth 10, Test RMSE improved from 37.04 to 34.95.</td>
+                                            <td class="max-w-[18rem] whitespace-pre-line px-4 py-3">Use 8–16, paired with depth 8–10.
+Values above 16 not tested.</td>
+                                            <td class="px-4 py-3">Medium-High</td>
+                                        </tr>
+                                        <tr class="align-top text-mutedGrey/80">
+                                            <td colspan="6" class="px-4 py-3">Note: min_split and min_leaf were raised together in DT_07 to DT_12, so their effects cannot be separated. Sensitivity ratings are a judgment based on how much Test R² and the train–test gap moved across trials.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </details>
+                        <p class="text-xs text-mutedGrey">Showing first 20 rows. Download the file for the full log.</p>
+                    </div>
+                </section>
+
+                <!-- Bottom Project Navigation -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-richPurple/20">
+                    <button onclick="navigateTo('projects')" class="px-5 py-2.5 rounded-xl bg-charcoal border border-richPurple/30 text-softLavender hover:bg-richPurple/10 text-sm font-medium transition">
+                        <i class="fa-solid fa-arrow-left mr-1.5 text-xs"></i> Back to All Projects
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 6: PROFESSIONAL PROFILES                             -->
+        <!-- ========================================================= -->
+        <section id="page-profiles" class="page-section">
+            <div class="bg-charcoal/80 border-b border-richPurple/20 py-12">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Developer &amp; Academic Network</span>
+                    <h1 class="text-3xl sm:text-4xl font-bold heading-gradient mt-1">Professional Profiles</h1>
+                    <p class="text-mutedGrey mt-2 text-base">Direct Links to My Code Repositories &amp; Professional Presence</p>
+                </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    <!-- GitHub Card -->
+                    <div class="surface-card surface-card-interactive rounded-3xl p-8 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-obsidian border border-richPurple/30 text-ivoryText flex items-center justify-center">
+                                <i class="fa-brands fa-github text-3xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-ivoryText">GitHub</h2>
+                                <p class="text-sm font-medium text-softLavender mt-0.5">@aishanayachoudhary</p>
+                            </div>
+                            <p class="text-mutedGrey text-sm sm:text-base leading-relaxed">
+                                View my programming exercises, data preprocessing notebooks, and upcoming Generative AI projects on GitHub.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-richPurple/15">
+                            <a href="https://github.com/aishanayachoudhary" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl bg-richPurple hover:bg-richPurpleHover text-white font-medium text-sm transition glow-btn">
+                                <span>Open GitHub Profile</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn Card -->
+                    <div class="surface-card surface-card-interactive rounded-3xl p-8 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-richPurple/20 border border-richPurple/35 text-softLavender flex items-center justify-center">
+                                <i class="fa-brands fa-linkedin-in text-2xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-ivoryText">LinkedIn</h2>
+                                <p class="text-sm font-medium text-softLavender mt-0.5">Aishanaya Choudhary</p>
+                            </div>
+                            <p class="text-mutedGrey text-sm sm:text-base leading-relaxed">
+                                Connect with me professionally to follow my academic milestones at Manav Rachna University, hackathon experiences, and technical growth.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-richPurple/15">
+                            <a href="https://www.linkedin.com/in/aishanaya-choudhary/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl bg-richPurple hover:bg-richPurpleHover text-white font-medium text-sm transition glow-btn">
+                                <span>Open LinkedIn Profile</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 7: CONTACT                                           -->
+        <!-- ========================================================= -->
+        <section id="page-contact" class="page-section">
+            <div class="bg-charcoal/80 border-b border-richPurple/20 py-12">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Get In Touch</span>
+                    <h1 class="text-3xl sm:text-4xl font-bold heading-gradient mt-1">Let's Connect</h1>
+                    <p class="text-mutedGrey mt-2 text-base">Open to Academic Discussions, Collaborations &amp; Learning Opportunities</p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="surface-card rounded-3xl p-8 sm:p-12 text-center space-y-6">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-richPurple to-softLavender text-obsidian flex items-center justify-center mx-auto shadow-lg">
+                        <i class="fa-regular fa-paper-plane text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-ivoryText">Let's Connect</h2>
+                    <p class="text-mutedGrey max-w-xl mx-auto leading-relaxed">
+                        Whether you are a faculty evaluator, recruiter, or fellow student interested in Artificial Intelligence and programming, feel free to send an email or connect on LinkedIn and GitHub.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <a href="mailto:aishanayachoudhary@gmail.com" class="px-7 py-3.5 rounded-xl bg-richPurple hover:bg-richPurpleHover text-white font-medium text-sm transition glow-btn inline-flex items-center space-x-2">
+                            <i class="fa-regular fa-envelope"></i>
+                            <span>Email Me Directly</span>
+                        </a>
+                        <button onclick="copyEmailAddress()" class="px-5 py-3.5 rounded-xl bg-obsidian hover:bg-richPurple/15 text-softLavender border border-richPurple/35 font-medium text-sm transition inline-flex items-center space-x-2">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="copy-email-label">Copy Email Address</span>
+                        </button>
+                    </div>
+
+                    <div class="pt-6 border-t border-richPurple/20 flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-mutedGrey">
+                        <a href="mailto:aishanayachoudhary@gmail.com" class="hover:text-softLavender font-medium flex items-center space-x-2 transition">
+                            <i class="fa-solid fa-envelope text-richPurple"></i>
+                            <span>aishanayachoudhary@gmail.com</span>
+                        </a>
+                        <a href="https://github.com/aishanayachoudhary" target="_blank" rel="noopener noreferrer" class="hover:text-softLavender font-medium flex items-center space-x-2 transition">
+                            <i class="fa-brands fa-github text-richPurple"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/aishanaya-choudhary/" target="_blank" rel="noopener noreferrer" class="hover:text-softLavender font-medium flex items-center space-x-2 transition">
+                            <i class="fa-brands fa-linkedin text-richPurple"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 8: RESUME                                            -->
+        <!-- ========================================================= -->
+        <section id="page-resume" class="page-section">
+            <div class="bg-charcoal/80 border-b border-richPurple/20 py-12">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softLavender">Curriculum Vitae</span>
+                    <h1 class="text-3xl sm:text-4xl font-bold heading-gradient mt-1">Resume</h1>
+                    <p class="text-mutedGrey mt-2 text-base">Academic Summary, Technical Skills &amp; Project Experience</p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+                <!-- Action Bar -->
+                <div id="resume-action-bar" class="surface-card rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-ivoryText">Curriculum Vitae</h2>
+                        <p class="text-sm text-mutedGrey mt-0.5">
+                            Preview my latest resume below, open the PDF in a new tab, or download a copy.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <a id="resume-view-btn" href="https://drive.google.com/file/d/1C1VyzX5EGtTHdg-U0Weo6Dzc4wqaOm0K/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian border border-richPurple/35 hover:border-softLavender hover:bg-richPurple/10 text-softLavender font-medium text-sm transition inline-flex items-center space-x-2">
+                            <i class="fa-regular fa-file-pdf"></i>
+                            <span>View Resume</span>
+                        </a>
+                        <a id="resume-download-btn" href="https://drive.google.com/uc?export=download&id=1C1VyzX5EGtTHdg-U0Weo6Dzc4wqaOm0K" target="_blank" rel="noopener noreferrer" download="Aishanaya_Choudhary_Resume.pdf" class="px-5 py-2.5 rounded-xl bg-richPurple hover:bg-richPurpleHover text-white font-medium text-sm transition glow-btn inline-flex items-center space-x-2">
+                            <i class="fa-solid fa-download"></i>
+                            <span id="resume-download-label">Download Resume</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Embedded Latest Resume PDF Viewer -->
+                <div id="resume-pdf-card" class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-richPurple/20">
+                        <span class="text-xs sm:text-sm font-semibold text-softLavender flex items-center gap-2">
+                            <i class="fa-solid fa-file-pdf text-richPurple"></i>
+                            <span>Aishanaya_Choudhary_Resume.pdf</span>
+                        </span>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-richPurple/15 border border-richPurple/30 text-mutedGrey font-medium">PDF Preview</span>
+                    </div>
+
+                    <div class="w-full rounded-xl overflow-hidden border border-richPurple/25 bg-obsidian">
+                        <object id="resume-pdf-viewer" data="Aishanaya_Choudhary_Resume.pdf#view=FitH" type="application/pdf" class="w-full h-[520px] sm:h-[780px] lg:h-[980px] block" aria-label="Aishanaya Choudhary Resume PDF Preview">
+                            <div class="p-8 sm:p-12 text-center space-y-4 bg-obsidian">
+                                <div class="w-12 h-12 rounded-xl bg-richPurple/15 border border-richPurple/30 text-softLavender flex items-center justify-center mx-auto">
+                                    <i class="fa-regular fa-file-pdf text-xl"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <p class="text-base font-semibold text-ivoryText">PDF preview is unavailable in this browser</p>
+                                    <p class="text-sm text-mutedGrey">Use the buttons below to open or download Aishanaya_Choudhary_Resume.pdf directly.</p>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                                    <a href="https://drive.google.com/file/d/1C1VyzX5EGtTHdg-U0Weo6Dzc4wqaOm0K/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-charcoal border border-richPurple/35 text-softLavender hover:border-softLavender text-sm font-medium transition inline-flex items-center space-x-2">
+                                        <i class="fa-regular fa-file-pdf"></i>
+                                        <span>View Resume</span>
+                                    </a>
+                                    <a href="https://drive.google.com/uc?export=download&id=1C1VyzX5EGtTHdg-U0Weo6Dzc4wqaOm0K" target="_blank" rel="noopener noreferrer" download="Aishanaya_Choudhary_Resume.pdf" class="px-5 py-2.5 rounded-xl bg-richPurple hover:bg-richPurpleHover text-white text-sm font-medium transition glow-btn inline-flex items-center space-x-2">
+                                        <i class="fa-solid fa-download"></i>
+                                        <span>Download Resume</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </object>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Non-Blocking Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-charcoal text-ivoryText text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl border border-richPurple/40 flex items-center space-x-2.5">
+        <i class="fa-solid fa-circle-info text-softLavender"></i>
+        <span id="toast-text">Notification message</span>
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="bg-charcoal border-t border-richPurple/25 text-ivoryText mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <p class="font-heading font-bold text-lg text-ivoryText">Aishanaya Choudhary</p>
+                    <p class="text-mutedGrey text-xs sm:text-sm mt-1">
+                        B.Tech Computer Science Engineering (Generative AI) • Manav Rachna University
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-5 text-sm text-mutedGrey">
+                    <button onclick="navigateTo('home')" class="hover:text-softLavender transition">Home</button>
+                    <button onclick="navigateTo('projects')" class="hover:text-softLavender transition">Projects</button>
+                    <button onclick="navigateTo('resume')" class="hover:text-softLavender transition">Resume</button>
+                    <a href="https://github.com/aishanayachoudhary" target="_blank" rel="noopener noreferrer" class="hover:text-softLavender transition">GitHub</a>
+                    <a href="https://www.linkedin.com/in/aishanaya-choudhary/" target="_blank" rel="noopener noreferrer" class="hover:text-softLavender transition">LinkedIn</a>
+                    <a href="mailto:aishanayachoudhary@gmail.com" class="hover:text-softLavender transition">Email</a>
+                </div>
+            </div>
+            <div class="border-t border-richPurple/15 mt-6 pt-6 text-center text-xs text-mutedGrey">
+                © 2026 Aishanaya Choudhary • Delhi, India
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Navigation & Visualisation Scripts -->
+    <script>
+        function navigateTo(pageId, updateHash = true) {
+            try {
+                const pages = document.querySelectorAll('.page-section');
+                pages.forEach(page => page.classList.remove('active'));
+
+                const targetPage = document.getElementById('page-' + pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                } else {
+                    document.getElementById('page-home')?.classList.add('active');
+                    pageId = 'home';
+                }
+
+                const navButtons = document.querySelectorAll('header nav button');
+                navButtons.forEach(btn => btn.classList.remove('nav-link-active'));
+
+                const activeBtn = document.getElementById('nav-' + pageId);
+                if (activeBtn) {
+                    activeBtn.classList.add('nav-link-active');
+                } else if (pageId === 'education' || pageId === 'skills') {
+                    document.getElementById('nav-background-group')?.classList.add('nav-link-active');
+                } else if (pageId === 'projects' || pageId === 'project-aqi-ml') {
+                    document.getElementById('nav-work-group')?.classList.add('nav-link-active');
+                }
+
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    document.getElementById('mobile-menu-icon').className = 'fa-solid fa-bars text-xl';
+                }
+
+                if (updateHash && window.location.hash !== '#' + pageId) {
+                    history.replaceState(null, '', '#' + pageId);
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+                console.error('Navigation error:', err);
+            }
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            mobileMenu.classList.toggle('hidden');
+            icon.className = mobileMenu.classList.contains('hidden')
+                ? 'fa-solid fa-bars text-xl'
+                : 'fa-solid fa-xmark text-xl';
+        }
+
+        function copyEmailAddress() {
+            const email = 'aishanayachoudhary@gmail.com';
+            const label = document.getElementById('copy-email-label');
+            const onSuccess = () => {
+                label.textContent = 'Copied to Clipboard!';
+                showToastMessage('Copied ' + email);
+                setTimeout(() => {
+                    label.textContent = 'Copy Email Address';
+                }, 2500);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(onSuccess).catch(() => {
+                    showToastMessage('Email: ' + email);
+                });
+            } else {
+                try {
+                    const tempInput = document.createElement('input');
+                    tempInput.value = email;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                    onSuccess();
+                } catch (err) {
+                    showToastMessage('Email: ' + email);
+                }
+            }
+        }
+
+        let toastTimeout = null;
+        function showToastMessage(msg) {
+            const toast = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function renderGithubGraph() {
+            const grid = document.getElementById('github-grid-cells');
+            if (!grid) return;
+            grid.innerHTML = '';
+            const totalWeeks = 53;
+            const daysPerWeek = 7;
+            for (let w = 0; w < totalWeeks; w++) {
+                for (let d = 0; d < daysPerWeek; d++) {
+                    const cell = document.createElement('span');
+                    const isActiveCell = (w === 21 && d === 6);
+                    cell.className = 'w-2.5 h-2.5 rounded-[2px] block ' + (isActiveCell ? 'bg-[#39d353]' : 'bg-[#161b22]');
+                    cell.title = isActiveCell ? '1 contribution in April' : 'No contributions';
+                    grid.appendChild(cell);
+                }
+            }
+        }
+
+        function startIntroVideo() {
+            const poster = document.getElementById('intro-video-poster');
+            const iframe = document.getElementById('intro-video-iframe');
+            if (iframe && !iframe.getAttribute('src')) {
+                iframe.setAttribute('src', iframe.getAttribute('data-src'));
+            }
+            if (poster) poster.classList.add('hidden');
+            if (iframe) iframe.classList.remove('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGithubGraph();
+            const hashPage = window.location.hash.replace('#', '');
+            if (hashPage && document.getElementById('page-' + hashPage)) {
+                navigateTo(hashPage, false);
+            }
+        });
+    </script>
+</body>
+</html>
